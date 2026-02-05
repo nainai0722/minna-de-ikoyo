@@ -122,3 +122,51 @@ export async function searchSpots(keyword: string, limitCount: number = 20): Pro
     })
     .slice(0, limitCount);
 }
+
+export async function getSpotsByPrefectures(
+  prefectures: string[],
+  limitCount: number = 50
+): Promise<Spot[]> {
+  if (prefectures.length === 0) {
+    return [];
+  }
+
+  // Firestoreのin句は最大30件なので、複数の場合はクライアント側でフィルタ
+  const spots = await getPublicSpots(200);
+  return spots
+    .filter((spot) => spot.prefecture && prefectures.includes(spot.prefecture))
+    .slice(0, limitCount);
+}
+
+export async function getSpotsByFilters(
+  filters: {
+    prefectures?: string[];
+    keyword?: string;
+  },
+  limitCount: number = 50
+): Promise<Spot[]> {
+  let spots = await getPublicSpots(200);
+
+  // 都道府県フィルタ
+  if (filters.prefectures && filters.prefectures.length > 0) {
+    spots = spots.filter(
+      (spot) => spot.prefecture && filters.prefectures!.includes(spot.prefecture)
+    );
+  }
+
+  // キーワードフィルタ
+  if (filters.keyword) {
+    const lowerKeyword = filters.keyword.toLowerCase();
+    spots = spots.filter((spot) => {
+      const titleMatch = spot.title.toLowerCase().includes(lowerKeyword);
+      const blockMatch = spot.blocks.some(
+        (block) =>
+          block.text?.toLowerCase().includes(lowerKeyword) ||
+          block.tags.some((tag) => tag.toLowerCase().includes(lowerKeyword))
+      );
+      return titleMatch || blockMatch;
+    });
+  }
+
+  return spots.slice(0, limitCount);
+}
