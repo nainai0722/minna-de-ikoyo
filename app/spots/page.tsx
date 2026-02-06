@@ -43,7 +43,7 @@ export default async function SpotsPage() {
             <div className="text-center py-12 bg-white rounded-xl">
               <p className="text-gray-500 mb-4">まだスポットがありません</p>
               <a
-                href="https://ashiato-memo.web.app"
+                href="https://ashiato-memo-web--ashiatomemoproject.asia-east1.hosted.app/ja/memos"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 text-orange-500 hover:text-orange-600"

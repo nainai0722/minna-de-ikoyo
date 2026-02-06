@@ -196,7 +196,7 @@ export default async function SpotDetailPage({ params }: Props) {
           あなたも足跡メモで体験を記録して、みんなに共有しませんか？
         </p>
         <a
-          href="https://ashiato-memo.web.app"
+          href="https://ashiato-memo-web--ashiatomemoproject.asia-east1.hosted.app/ja/memos"
           target="_blank"
           rel="noopener noreferrer"
           className="inline-flex items-center gap-2 bg-orange-500 hover:bg-orange-600 text-white font-bold py-3 px-8 rounded-full transition-colors"

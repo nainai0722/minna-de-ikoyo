@@ -116,7 +116,7 @@ export default async function AreaPage({ params, searchParams }: Props) {
                   条件を変更するか、足跡メモで最初のスポットを投稿してください。
                 </p>
                 <a
-                  href="https://ashiato-memo.web.app"
+                  href="https://ashiato-memo-web--ashiatomemoproject.asia-east1.hosted.app/ja/memos"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 bg-orange-500 hover:bg-orange-600 text-white font-bold py-3 px-6 rounded-full transition-colors"
@@ -150,7 +150,7 @@ export default async function AreaPage({ params, searchParams }: Props) {
                   足跡メモで記録した体験を公開して、他の団体の参考にしてもらいましょう。
                 </p>
                 <a
-                  href="https://ashiato-memo.web.app"
+                  href="https://ashiato-memo-web--ashiatomemoproject.asia-east1.hosted.app/ja/memos"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 bg-orange-500 hover:bg-orange-600 text-white font-bold py-3 px-6 rounded-full transition-colors"
